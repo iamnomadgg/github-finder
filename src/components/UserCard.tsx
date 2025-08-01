@@ -1,4 +1,5 @@
 import { useQuery, useMutation } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import { checkIfFollowingUser, followUser, unfollowUser } from '../api/github';
 import { FaGithubAlt, FaUserMinus, FaUserPlus } from 'react-icons/fa';
 import type { GitHubUserType } from '../types';
@@ -15,22 +16,22 @@ const UserCard = ({ user }: { user: GitHubUserType }) => {
   const followMutation = useMutation({
     mutationFn: () => followUser(user.login),
     onSuccess: () => {
-      console.log(`You are now following ${user.login}`);
+      toast.success(`You are now following ${user.login}`);
       refetch();
     },
     onError: (err) => {
-      console.error(err.message);
+      toast.error(err.message);
     },
   });
   //Mutation to unfollow the user
   const unfollowMutation = useMutation({
     mutationFn: () => unfollowUser(user.login),
     onSuccess: () => {
-      console.log(`You are no longer following ${user.login}`);
+      toast.success(`You are no longer following ${user.login}`);
       refetch();
     },
     onError: (err) => {
-      console.error(err.message);
+      toast.error(err.message);
     },
   });
   const handleFollow = () => {
