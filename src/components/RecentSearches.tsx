@@ -1,6 +1,6 @@
 import { FaClock, FaUser } from 'react-icons/fa';
 import { useQueryClient } from '@tanstack/react-query';
-import fetchGitHubUser from '../api/github';
+import { fetchGitHubUser } from '../api/github';
 
 type RecentSearchesProps = {
   users: string[];
